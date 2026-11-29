@@ -8,11 +8,11 @@ export const HTML_LANG: Record<Lang, string> = {
   en: 'en',
 }
 
-/** Native name shown in the language switcher (never translated). */
-export const LANG_NAME: Record<Lang, string> = {
-  pt: 'Português',
-  es: 'Español',
-  en: 'English',
+/** Name of each language written in the language the page is showing. */
+export const LANG_NAME: Record<Lang, Record<Lang, string>> = {
+  pt: { pt: 'Português', es: 'Espanhol', en: 'Inglês' },
+  es: { pt: 'Portugués', es: 'Español', en: 'Inglés' },
+  en: { pt: 'Portuguese', es: 'Spanish', en: 'English' },
 }
 
 export const OG_LOCALE: Record<Lang, string> = {

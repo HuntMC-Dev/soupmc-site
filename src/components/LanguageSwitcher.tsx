@@ -75,7 +75,7 @@ function CheckIcon() {
 
 /**
  * Top-right language picker, same pattern as the platform Select (quiet
- * variant): borderless trigger with the language written in itself, elevated
+ * variant): borderless trigger with the language written in the page language, elevated
  * list with neutral highlight and the check on the right.
  * Keyboard: arrows, Home/End, type-to-search, Enter or Space picks, Esc and
  * Tab close. Screen readers: `combobox` trigger pointing to a `listbox`, the
@@ -140,7 +140,7 @@ export function LanguageSwitcher() {
     const start = same ? from + 1 : Math.max(from, 0)
     for (let n = 0; n < LANGS.length; n++) {
       const i = (start + n) % LANGS.length
-      if (LANG_NAME[LANGS[i]].toLocaleLowerCase().startsWith(needle)) return i
+      if (LANG_NAME[lang][LANGS[i]].toLocaleLowerCase().startsWith(needle)) return i
     }
     return -1
   }
@@ -213,7 +213,7 @@ export function LanguageSwitcher() {
           {label}
         </span>
         <span id={valueId} lang={lang}>
-          {LANG_NAME[lang]}
+          {LANG_NAME[lang][lang]}
         </span>
         <span className="flex items-center text-[#6f6f6f]">
           <ChevronsUpDownIcon />
@@ -255,7 +255,7 @@ export function LanguageSwitcher() {
                   onClick={() => choose(i)}
                   className={`flex h-8 cursor-pointer items-center gap-2 rounded-[6px] pr-1.5 pl-2 text-[13px] whitespace-nowrap select-none pointer-coarse:h-11 ${i === active ? 'bg-white/[0.06]' : ''}`}
                 >
-                  <span className="min-w-0 flex-1">{LANG_NAME[value]}</span>
+                  <span className="min-w-0 flex-1">{LANG_NAME[lang][value]}</span>
                   <span className="flex size-4 shrink-0 items-center justify-center text-[#9a9a9a]">
                     {isSelected ? <CheckIcon /> : null}
                   </span>
